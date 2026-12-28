@@ -1,6 +1,6 @@
 # Set up GitHub Actions
 
-This repository has no active workflows. To automate deployment in your own copy, save an example below as a file in `.github/workflows/`.
+This repository has no active workflows. To automate deployment in your own copy, save an example below as a file in `.github/workflows/`. The examples are starting points: run them by hand once before you rely on them.
 
 Use a **private** repository for a real instance. Add secrets under *Settings → Secrets and variables → Actions → New repository secret*, or with `gh secret set NAME`.
 

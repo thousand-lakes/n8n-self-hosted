@@ -52,7 +52,15 @@ There are no active GitHub Actions here. [docs/github-actions.md](docs/github-ac
 
 ## Status
 
-This is a demonstration project, based on setups that ran on a real server and on Cloud Run. For this repository they were cleaned up, updated to n8n 3.7.6 and checked locally. The Cloud Run deployment originally ran through GitHub Actions; `deploy.sh` is a rewrite of it, checked in dry-run mode.
+**Production ready.** The Supabase setup with custom nodes is based on one that serves real workflows every day. All three setups were deployed from this repository to clean infrastructure in December 2026, with n8n 3.7.6:
+
+| Setup | Checked on real infrastructure |
+|---|---|
+| Small server | Clean Debian 12 with 2 GB of memory: install, HTTPS, custom nodes, maintenance, backup, reboot, second run of `bootstrap.sh` |
+| Cloud Run + Cloud SQL | New database, `always-on` mode, custom nodes |
+| Cloud Run + Supabase | New database, `sleep` and `on-demand` modes, custom nodes switched on and off with data kept |
+
+Not covered: Ubuntu, and the [GitHub Actions examples](docs/github-actions.md), which are starting points to adapt.
 
 ## License
 

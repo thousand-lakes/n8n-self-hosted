@@ -26,7 +26,7 @@ sudo apt-get update -qq
 sudo apt-get install -y -qq curl ca-certificates gnupg ufw cron
 
 echo "=== [2/5] Configuring 2GB Swap (OOM protection for low-RAM VPS) ==="
-if ! swapon --show | grep -q '/swapfile'; then
+if ! sudo swapon --show | grep -q '/swapfile'; then
     if [ ! -f /swapfile ]; then
         sudo fallocate -l 2G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=2048
         sudo chmod 600 /swapfile

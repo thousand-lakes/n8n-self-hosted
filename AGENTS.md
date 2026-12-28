@@ -1,6 +1,6 @@
 # Notes for AI agents
 
-A demonstration repository: three ways to self-host n8n and a collection of custom nodes. No live system is connected to it.
+Three tested ways to self-host n8n and a collection of custom nodes. No live system is connected to this repository.
 
 ## Where things are
 

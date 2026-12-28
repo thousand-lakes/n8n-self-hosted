@@ -62,6 +62,8 @@ ENV_VARS=(
     "GENERIC_TIMEZONE=${TIMEZONE}"
     # Matches the 30-minute Cloud Run request timeout below
     "EXECUTIONS_TIMEOUT=1800"
+    # Upper limit for workflows that set their own timeout
+    "EXECUTIONS_TIMEOUT_MAX=18000"
     # Without websocket the editor drops into offline mode
     "N8N_PUSH_BACKEND=websocket"
     "N8N_CONCURRENCY_PRODUCTION_LIMIT=5"
