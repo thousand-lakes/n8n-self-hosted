@@ -52,7 +52,7 @@ There are no active GitHub Actions here. [docs/github-actions.md](docs/github-ac
 
 ## Status
 
-This is a demonstration project. The configurations were checked locally with n8n 3.7.6; the Cloud Run script was checked only in dry-run mode.
+This is a demonstration project, based on setups that ran on a real server and on Cloud Run. For this repository they were cleaned up, updated to n8n 3.7.6 and checked locally. The Cloud Run deployment originally ran through GitHub Actions; `deploy.sh` is a rewrite of it, checked in dry-run mode.
 
 ## License
 
