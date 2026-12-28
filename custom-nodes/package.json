@@ -1,0 +1,15 @@
+{
+	"name": "n8n-custom-nodes",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Collection of custom n8n nodes",
+	"license": "MIT",
+	"scripts": {
+		"build": "tsc && npm run copy-icons",
+		"copy-icons": "cd nodes && find . -name '*.svg' -exec cp --parents {} ../dist/nodes/ \\;"
+	},
+	"devDependencies": {
+		"n8n-workflow": "^2.16.0",
+		"typescript": "5.9.3"
+	}
+}

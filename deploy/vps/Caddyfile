@@ -1,0 +1,25 @@
+{
+    servers {
+        timeouts {
+            write 620s
+            idle 620s
+            read_body 620s
+        }
+    }
+}
+
+{$DOMAIN_NAME} {
+    reverse_proxy n8n:5678 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+
+        transport http {
+            response_header_timeout 620s
+            dial_timeout 60s
+        }
+
+        flush_interval -1
+    }
+}

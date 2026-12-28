@@ -1,0 +1,66 @@
+name: n8n
+
+services:
+  caddy:
+    image: caddy:2
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME:?Set DOMAIN_NAME in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    networks:
+      - caddy-network
+
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:-3.7.6}
+    restart: always
+    # Give running workflows time to finish before the container is killed
+    stop_grace_period: 310s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    environment:
+      # Domain, HTTPS and reverse proxy
+      - N8N_WEBHOOK_URL=https://${DOMAIN_NAME}/
+      - N8N_EDITOR_BASE_URL=https://${DOMAIN_NAME}/
+      - N8N_HOST=${DOMAIN_NAME}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - N8N_PROXY_HOPS=1
+      - GENERIC_TIMEZONE=${TIMEZONE:-Europe/Helsinki}
+
+      # Timeouts, in seconds
+      - EXECUTIONS_TIMEOUT=1800
+      - EXECUTIONS_TIMEOUT_MAX=18000
+      - N8N_GRACEFUL_SHUTDOWN_TIMEOUT=300
+
+      # Live editor connection and load limit for a small server
+      - N8N_PUSH_BACKEND=websocket
+      - N8N_CONCURRENCY_PRODUCTION_LIMIT=5
+
+      # Data pruning
+      - EXECUTIONS_DATA_PRUNE=${EXECUTIONS_DATA_PRUNE:-true}
+      - EXECUTIONS_DATA_MAX_AGE=${DATA_AGE_HOURS:-96}
+      - EXECUTIONS_DATA_SAVE_ON_SUCCESS=all
+
+      # Optional: keeps credentials readable after a move to another server
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:-}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - caddy-network
+
+networks:
+  caddy-network:
+    driver: bridge
+
+volumes:
+  caddy_data:
+    name: caddy_data
+  n8n_data:
+    name: n8n_data

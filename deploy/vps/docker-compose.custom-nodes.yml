@@ -1,0 +1,9 @@
+# Optional overlay: replaces the official image with one that also contains
+# the nodes from /custom-nodes. Enable it with COMPOSE_FILE in .env.
+services:
+  n8n:
+    image: n8n-with-custom-nodes:${N8N_VERSION:-3.7.6}
+    build:
+      context: ../../custom-nodes
+      args:
+        N8N_VERSION: ${N8N_VERSION:-3.7.6}

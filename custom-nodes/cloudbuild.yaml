@@ -1,0 +1,5 @@
+# Used by deploy/cloud-run/deploy.sh when CUSTOM_NODES=true.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '--build-arg', 'N8N_VERSION=${_N8N_VERSION}', '-t', '${_IMAGE}', '.']
+images: ['${_IMAGE}']
